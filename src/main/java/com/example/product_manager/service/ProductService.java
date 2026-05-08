@@ -7,6 +7,7 @@ import com.example.product_manager.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,5 +31,14 @@ public class ProductService {
         if (productEntity.isEmpty()) return null;
 
         return productMapper.mapProductEntityToDto(productEntity.get());
+    }
+
+    public ProductDto createProduct(String title, String description, BigDecimal unitPrice) {
+        if (title == null || description == null || unitPrice == null) return null;
+
+        ProductEntity productEntity = new ProductEntity(null, title, description, unitPrice);
+        productRepository.save(productEntity);
+
+        return productMapper.mapProductEntityToDto(productEntity);
     }
 }

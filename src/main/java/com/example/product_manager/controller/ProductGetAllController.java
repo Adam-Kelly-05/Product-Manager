@@ -13,7 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/getAllProducts")
 @RequiredArgsConstructor
-public class ProductAllController {
+public class ProductGetAllController {
     private final ProductService productService;
 
     @GetMapping
