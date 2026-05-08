@@ -1,0 +1,34 @@
+package com.example.product_manager.service;
+
+import com.example.product_manager.dto.ProductDto;
+import com.example.product_manager.entity.ProductEntity;
+import com.example.product_manager.mapper.ProductMapper;
+import com.example.product_manager.repositroy.ProductRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+@RequiredArgsConstructor
+public class ProductService {
+    private final ProductRepository productRepository;
+    private final ProductMapper productMapper;
+
+    public List<ProductDto> getAllProducts() {
+        List<ProductEntity> productEntities = productRepository.findAll();
+
+        if (productEntities.isEmpty()) return null;
+
+        return productMapper.mapProductEntityListToDtoList(productEntities);
+    }
+
+    public ProductDto getProductById(long id){
+        Optional<ProductEntity> productEntity = productRepository.findById(id);
+
+        if (productEntity.isEmpty()) return null;
+
+        return productMapper.mapProductEntityToDto(productEntity.get());
+    }
+}
