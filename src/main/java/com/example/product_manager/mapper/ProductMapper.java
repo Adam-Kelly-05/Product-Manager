@@ -9,7 +9,7 @@ import java.util.List;
 
 @Component
 public class ProductMapper {
-    public ProductDto mapProductEntityToDto(ProductEntity productEntity){
+    public ProductDto mapProductEntityToDto(ProductEntity productEntity) {
         return ProductDto.builder()
                 .id(productEntity.getId())
                 .title(productEntity.getTitle())
@@ -18,7 +18,7 @@ public class ProductMapper {
                 .build();
     }
 
-    public List<ProductDto> mapProductEntityListToDtoList(List<ProductEntity> productEntities){
+    public List<ProductDto> mapProductEntityListToDtoList(List<ProductEntity> productEntities) {
         List<ProductDto> productDtos = new ArrayList<>();
         for (ProductEntity currentProductEntity : productEntities) {
             productDtos.add(ProductDto.builder()

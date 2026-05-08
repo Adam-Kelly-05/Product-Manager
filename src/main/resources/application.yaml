@@ -2,14 +2,14 @@ spring:
   application:
     name: product-manager
   datasource:
-    url: jdbc:h2:mem:mydb #database connection
+    url: jdbc:h2:mem:mydb # database connection
     username: sa
     password: sa
     driverClassName: org.h2.Driver
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
-      ddl-auto: create-drop #create tables per jpa entities
+      ddl-auto: create-drop # create tables per jpa entities
   h2:
     console:
       enabled: true
@@ -17,5 +17,6 @@ spring:
 management:
   endpoints:
     web:
+      base-path: ""
       exposure:
         include: health

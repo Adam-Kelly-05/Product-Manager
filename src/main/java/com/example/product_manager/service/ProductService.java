@@ -3,7 +3,7 @@ package com.example.product_manager.service;
 import com.example.product_manager.dto.ProductDto;
 import com.example.product_manager.entity.ProductEntity;
 import com.example.product_manager.mapper.ProductMapper;
-import com.example.product_manager.repositroy.ProductRepository;
+import com.example.product_manager.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +24,7 @@ public class ProductService {
         return productMapper.mapProductEntityListToDtoList(productEntities);
     }
 
-    public ProductDto getProductById(long id){
+    public ProductDto getProductById(long id) {
         Optional<ProductEntity> productEntity = productRepository.findById(id);
 
         if (productEntity.isEmpty()) return null;

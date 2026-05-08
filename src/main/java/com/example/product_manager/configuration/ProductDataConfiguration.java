@@ -1,7 +1,7 @@
 package com.example.product_manager.configuration;
 
 import com.example.product_manager.entity.ProductEntity;
-import com.example.product_manager.repositroy.ProductRepository;
+import com.example.product_manager.repository.ProductRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.context.annotation.Configuration;
 

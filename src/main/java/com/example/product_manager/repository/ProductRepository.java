@@ -1,4 +1,4 @@
-package com.example.product_manager.repositroy;
+package com.example.product_manager.repository;
 
 import com.example.product_manager.entity.ProductEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
