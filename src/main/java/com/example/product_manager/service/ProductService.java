@@ -5,6 +5,7 @@ import com.example.product_manager.entity.ProductEntity;
 import com.example.product_manager.mapper.ProductMapper;
 import com.example.product_manager.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
