@@ -5,10 +5,12 @@ import com.example.product_manager.entity.ProductEntity;
 import com.example.product_manager.mapper.ProductMapper;
 import com.example.product_manager.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,12 +20,21 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
 
+    @Value("${config.pagination.get-all-products.items-per-page}")
+    private int itemsPerPage;
+
+    @Value("${config.pagination.get-all-products.start-at-first-page}")
+    private Boolean startAtFirstPage;
+
     public List<ProductDto> getAllProducts() {
         double totalProducts = productRepository.count();
+        int startPage = 0;
 
-        List<ProductEntity> productEntities = productRepository.findAll(PageRequest.of((int) Math.ceil(totalProducts / 4) - 1, 4)).getContent();
+        if (startAtFirstPage == false) startPage = (int) Math.ceil(totalProducts / itemsPerPage) - 1;
 
-        if (productEntities.isEmpty()) return null;
+        List<ProductEntity> productEntities = productRepository.findAll(PageRequest.of(startPage, itemsPerPage)).getContent();
+
+        if (productEntities.isEmpty()) return new ArrayList<>();
 
         return productMapper.mapProductEntityListToDtoList(productEntities);
     }

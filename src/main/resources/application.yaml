@@ -20,3 +20,9 @@ management:
       base-path: ""
       exposure:
         include: health
+
+config:
+  pagination:
+    get-all-products:
+      items-per-page: 4
+      start-at-first-page: true
