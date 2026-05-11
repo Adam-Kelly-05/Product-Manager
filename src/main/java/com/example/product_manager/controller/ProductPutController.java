@@ -14,8 +14,8 @@ import java.math.BigDecimal;
 public class ProductPutController {
     private final ProductService productService;
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ProductDto> updateProductById(@PathVariable long id, @RequestParam String title, @RequestParam String description, @RequestParam BigDecimal unitPrice) {
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductDto> updateProductById(@PathVariable long id, @RequestParam(required = false) String title, @RequestParam(required = false) String description, @RequestParam(required = false) BigDecimal unitPrice) {
         ProductDto productDto = productService.updateProductById(id, title, description, unitPrice);
 
         return ResponseEntity.ok(productDto);
