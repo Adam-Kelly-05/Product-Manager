@@ -71,4 +71,16 @@ public class ProductService {
 
         return productMapper.mapProductEntityToDto(newProductEntity);
     }
+
+    public ProductDto deleteProduct(Long id) {
+        if (id == null) return null;
+
+        Optional<ProductEntity> productEntity = productRepository.findById(id);
+
+        if (productEntity.isEmpty()) return null;
+
+        productRepository.delete(productEntity.get());
+
+        return productMapper.mapProductEntityToDto(productEntity.get());
+    }
 }
