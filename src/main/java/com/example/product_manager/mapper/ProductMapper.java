@@ -21,12 +21,7 @@ public class ProductMapper {
     public List<ProductDto> mapProductEntityListToDtoList(List<ProductEntity> productEntities) {
         List<ProductDto> productDtos = new ArrayList<>();
         for (ProductEntity currentProductEntity : productEntities) {
-            productDtos.add(ProductDto.builder()
-                    .id(currentProductEntity.getId())
-                    .title(currentProductEntity.getTitle())
-                    .description(currentProductEntity.getDescription())
-                    .unitPrice(currentProductEntity.getUnitPrice())
-                    .build());
+            productDtos.add(mapProductEntityToDto(currentProductEntity));
         }
         return productDtos;
     }
