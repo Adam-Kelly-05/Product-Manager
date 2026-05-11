@@ -18,7 +18,9 @@ public class ProductService {
     private final ProductMapper productMapper;
 
     public List<ProductDto> getAllProducts() {
-        List<ProductEntity> productEntities = productRepository.findAll();
+        double totalProducts = productRepository.count();
+
+        List<ProductEntity> productEntities = productRepository.findAll(PageRequest.of((int) Math.ceil(totalProducts / 4) - 1, 4)).getContent();
 
         if (productEntities.isEmpty()) return null;
 
