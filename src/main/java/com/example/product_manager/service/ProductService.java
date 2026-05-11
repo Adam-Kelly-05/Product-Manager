@@ -25,7 +25,9 @@ public class ProductService {
         return productMapper.mapProductEntityListToDtoList(productEntities);
     }
 
-    public ProductDto getProductById(long id) {
+    public ProductDto getProductById(Long id) {
+        if (id == null) return null;
+
         Optional<ProductEntity> productEntity = productRepository.findById(id);
 
         if (productEntity.isEmpty()) return null;
