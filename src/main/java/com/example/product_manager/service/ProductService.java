@@ -59,11 +59,16 @@ public class ProductService {
     }
 
     public ProductDto updateProductById(Long id, String title, String description, BigDecimal unitPrice) {
-        if (id == null || title == null || description == null || unitPrice == null) return null;
+        Optional<ProductEntity> oldProductEntity = productRepository.findById(id);
+        if (oldProductEntity.isEmpty()) return null;
 
-        ProductEntity productEntity = new ProductEntity(id, title, description, unitPrice);
-        productRepository.save(productEntity);
+        ProductEntity newProductEntity = oldProductEntity.get();
+        if (title != null) newProductEntity.setTitle(title);
+        if (description != null) newProductEntity.setDescription(description);
+        if (unitPrice != null) newProductEntity.setUnitPrice(unitPrice);
 
-        return productMapper.mapProductEntityToDto(productEntity);
+        productRepository.save(newProductEntity);
+
+        return productMapper.mapProductEntityToDto(newProductEntity);
     }
 }
