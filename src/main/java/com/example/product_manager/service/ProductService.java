@@ -41,4 +41,13 @@ public class ProductService {
 
         return productMapper.mapProductEntityToDto(productEntity);
     }
+
+    public ProductDto updateProductById(Long id, String title, String description, BigDecimal unitPrice) {
+        if (id == null || title == null || description == null || unitPrice == null) return null;
+
+        ProductEntity productEntity = new ProductEntity(id, title, description, unitPrice);
+        productRepository.save(productEntity);
+
+        return productMapper.mapProductEntityToDto(productEntity);
+    }
 }
