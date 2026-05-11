@@ -10,17 +10,26 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
 
+/**
+ * Controller for creating a products for the database.
+ */
 @RestController
 @RequestMapping("/createProduct")
 @RequiredArgsConstructor
 public class ProductPostController {
     private final ProductService productService;
 
+    /**
+     * Function for creating a product
+     *
+     * @param title       - the title of the product you want to make
+     * @param description - the description of the product you want to make
+     * @param unitPrice   - the price of the product you want to make
+     * @return id - the id of the created product
+     */
     @PostMapping
     public ResponseEntity<Long> postProduct(String title, String description, BigDecimal unitPrice) {
         ProductDto product = productService.createProduct(title, description, unitPrice);
-
-        if (product == null) throw new RuntimeException();
 
         return ResponseEntity.ok(product.getId());
     }

@@ -10,17 +10,23 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * Controller for getting all products from the database.
+ */
 @RestController
 @RequestMapping("/getAllProducts")
 @RequiredArgsConstructor
 public class ProductGetAllController {
     private final ProductService productService;
 
+    /**
+     * Function for getting all products from the database
+     *
+     * @return List<ProductDto> - a list of all products in the database (after pagination)
+     */
     @GetMapping
     public ResponseEntity<List<ProductDto>> product() {
         List<ProductDto> products = productService.getAllProducts();
-
-        if (products.isEmpty()) throw new RuntimeException();
 
         return ResponseEntity.ok(products);
     }
