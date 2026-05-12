@@ -27,6 +27,11 @@ public class ProductService {
     @Value("${config.pagination.get-all-products.start-at-first-page}")
     private Boolean startAtFirstPage;
 
+    /**
+     * Function for getting all products from the database
+     *
+     * @return List<ProductDto> - a list of all products in the database (after pagination)
+     */
     public List<ProductDto> getAllProducts() {
         double totalProducts = productRepository.count();
         int startPage = 0;
@@ -39,7 +44,15 @@ public class ProductService {
         if (productEntities.isEmpty()) return new ArrayList<>();
         return productMapper.mapProductEntityListToDtoList(productEntities);
     }
-    
+
+    /**
+     * Function for getting a product by its id
+     *
+     * @param id - the id of the product you want to get
+     * @return <ProductDto> - the product as a productDto
+     * @throws IllegalArgumentException - if the id is null
+     * @throws EntityNotFoundException  - if a product with the id supplied can not be found in the database
+     */
     public ProductDto getProductById(Long id) {
         if (id == null) throw new IllegalArgumentException("Product id can not be null");
 
@@ -50,6 +63,15 @@ public class ProductService {
         return productMapper.mapProductEntityToDto(productEntity.get());
     }
 
+    /**
+     * Function for creating a product
+     *
+     * @param title       - the title of the product you want to create
+     * @param description - the description of the product you want to create
+     * @param unitPrice   - the unitPrice of the product you want to create
+     * @return ProductDto - the product as a productDto
+     * @throws RuntimeException - if there is an unknown error
+     */
     public ProductDto createProduct(String title, String description, BigDecimal unitPrice) {
         if (title == null || description == null || unitPrice == null)
             throw new IllegalArgumentException("Title, Description and UnitPrice are required");
@@ -60,6 +82,18 @@ public class ProductService {
         return productMapper.mapProductEntityToDto(newProduct);
     }
 
+    /**
+     * Function for updating a product by its id
+     *
+     * @param id          - the id of the product you want to update
+     * @param title       - the title of the product you want to update
+     * @param description - the description of the product you want to update
+     * @param unitPrice   - the unitPrice of the product you want to update
+     * @return ProductDto - the product as a productDto
+     * @throws IllegalArgumentException - if the product id is null
+     * @throws IllegalArgumentException - if none of title, description or unitPrice is supplied
+     * @throws EntityNotFoundException  - if a product with the id supplied can not be found in the database
+     */
     public ProductDto updateProductById(Long id, String title, String description, BigDecimal unitPrice) {
         if (id == null) throw new IllegalArgumentException("Product id can not be null");
         if (title == null && description == null && unitPrice == null)
@@ -77,6 +111,14 @@ public class ProductService {
         return productMapper.mapProductEntityToDto(updatedEntity);
     }
 
+    /**
+     * Function for deleting a product by its id
+     *
+     * @param id - the id of the product you want to delete
+     * @return productDto - the productDto of the deleted product
+     * @throws IllegalArgumentException - if the id param is null
+     * @throws EntityNotFoundException  -if the id supplied can not be found in the database
+     */
     public ProductDto deleteProduct(Long id) {
         if (id == null) throw new IllegalArgumentException("Product id can not be null");
 
