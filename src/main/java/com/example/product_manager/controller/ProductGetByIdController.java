@@ -27,10 +27,11 @@ public class ProductGetByIdController {
      */
     @GetMapping("/{id}")
     public ResponseEntity<ProductDto> product(@PathVariable long id) {
-        ProductDto product = productService.getProductById(id);
-
-        if (product == null) throw new RuntimeException();
-
-        return ResponseEntity.ok(product);
+        try {
+            ProductDto product = productService.getProductById(id);
+            return ResponseEntity.ok(product);
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
     }
 }

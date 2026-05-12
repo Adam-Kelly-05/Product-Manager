@@ -27,10 +27,11 @@ public class ProductDeleteController {
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Long> product(@PathVariable long id) {
-        ProductDto product = productService.deleteProduct(id);
-
-        if (product == null) throw new RuntimeException();
-
-        return ResponseEntity.ok(product.getId());
+        try {
+            ProductDto product = productService.deleteProduct(id);
+            return ResponseEntity.ok(product.getId());
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
     }
 }

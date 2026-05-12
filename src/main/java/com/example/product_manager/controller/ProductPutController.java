@@ -29,10 +29,11 @@ public class ProductPutController {
      */
     @PutMapping("/{id}")
     public ResponseEntity<ProductDto> updateProductById(@PathVariable long id, @RequestParam(required = false) String title, @RequestParam(required = false) String description, @RequestParam(required = false) BigDecimal unitPrice) {
-        ProductDto productDto = productService.updateProductById(id, title, description, unitPrice);
-
-        if (productDto == null) throw new RuntimeException();
-
-        return ResponseEntity.ok(productDto);
+        try {
+            ProductDto productDto = productService.updateProductById(id, title, description, unitPrice);
+            return ResponseEntity.ok(productDto);
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
     }
 }

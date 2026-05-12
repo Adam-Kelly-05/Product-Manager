@@ -26,8 +26,11 @@ public class ProductGetAllController {
      */
     @GetMapping
     public ResponseEntity<List<ProductDto>> product() {
-        List<ProductDto> products = productService.getAllProducts();
-
-        return ResponseEntity.ok(products);
+        try {
+            List<ProductDto> products = productService.getAllProducts();
+            return ResponseEntity.ok(products);
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
     }
 }

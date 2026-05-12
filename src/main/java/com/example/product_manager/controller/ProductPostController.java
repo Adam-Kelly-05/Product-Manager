@@ -29,8 +29,11 @@ public class ProductPostController {
      */
     @PostMapping
     public ResponseEntity<Long> postProduct(String title, String description, BigDecimal unitPrice) {
-        ProductDto product = productService.createProduct(title, description, unitPrice);
-
-        return ResponseEntity.ok(product.getId());
+        try {
+            ProductDto product = productService.createProduct(title, description, unitPrice);
+            return ResponseEntity.ok(product.getId());
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
     }
 }
