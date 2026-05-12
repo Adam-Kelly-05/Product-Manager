@@ -23,7 +23,7 @@ public class ProductGetByIdController {
      *
      * @param id - the id of the product you want to get
      * @return <ProductDto> - the product as a productDto
-     * @throws RuntimeException - if a product with that id doesn't exist
+     * @throws RuntimeException - if there is an unknown error
      */
     @GetMapping("/{id}")
     public ResponseEntity<ProductDto> product(@PathVariable long id) {

@@ -23,7 +23,7 @@ public class ProductDeleteController {
      *
      * @param id - the id of the product you want to delete
      * @return id - the id of the deleted product
-     * @throws RuntimeException -if a product with that id doesn't exist
+     * @throws RuntimeException - if there is an unknown error
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Long> product(@PathVariable long id) {

@@ -23,6 +23,7 @@ public class ProductGetAllController {
      * Function for getting all products from the database
      *
      * @return List<ProductDto> - a list of all products in the database (after pagination)
+     * @throws RuntimeException - if there is an unknown error
      */
     @GetMapping
     public ResponseEntity<List<ProductDto>> product() {
