@@ -25,8 +25,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class ProjectManagerServiceTests {
-
+class ProductManagerServiceTests {
     private static final ProductEntity ENTITY = new ProductEntity(1L, "Laptop", "Gaming Laptop", new BigDecimal("999.99"));
     private static final ProductDto DTO = ProductDto.builder()
             .id(1L)

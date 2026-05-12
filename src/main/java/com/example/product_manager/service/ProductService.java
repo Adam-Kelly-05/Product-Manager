@@ -39,7 +39,7 @@ public class ProductService {
         if (productEntities.isEmpty()) return new ArrayList<>();
         return productMapper.mapProductEntityListToDtoList(productEntities);
     }
-
+    
     public ProductDto getProductById(Long id) {
         if (id == null) throw new IllegalArgumentException("Product id can not be null");
 
