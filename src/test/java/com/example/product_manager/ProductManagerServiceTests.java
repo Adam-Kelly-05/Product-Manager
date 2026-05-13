@@ -95,8 +95,8 @@ class ProductManagerServiceTests {
 
     @Test
     void UpdateValidProduct() {
-        ProductEntity newProductEntity = new ProductEntity(1L, "UPDATED TITLE", "Gaming Laptop", new BigDecimal("999.99"));
-        ProductDto newProductDto = ProductDto.builder()
+        ProductEntity updatedEntity = new ProductEntity(1L, "UPDATED TITLE", "Gaming Laptop", new BigDecimal("999.99"));
+        ProductDto updatedDto = ProductDto.builder()
                 .id(1L)
                 .title("UPDATED TITLE")
                 .description("Gaming Laptop")
@@ -104,12 +104,12 @@ class ProductManagerServiceTests {
                 .build();
 
         when(productRepository.findById(1L)).thenReturn(Optional.of(ENTITY));
-        when(productRepository.save(any(ProductEntity.class))).thenReturn(newProductEntity);
-        when(productMapper.mapProductEntityToDto(newProductEntity)).thenReturn(newProductDto);
+        when(productRepository.save(ENTITY)).thenReturn(updatedEntity);
+        when(productMapper.mapProductEntityToDto(updatedEntity)).thenReturn(updatedDto);
 
         ProductDto result = productService.updateProductById(1L, "UPDATED TITLE", null, null);
 
-        assertEquals(newProductDto, result);
+        assertEquals(updatedDto, result);
     }
 
     @Test
